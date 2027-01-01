@@ -20,7 +20,7 @@ kbd { border: 1px solid #ccc; border-radius: 4px; padding: 0 4px; font-size: 12p
 .tabs { display: flex; gap: 4px; }
 .tab { border: 0; background: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; color: #52525b; }
 .tab.active { background: #f4f4f5; color: #18181b; font-weight: 600; }
-.controls { margin-left: auto; display: flex; gap: 8px; }
+.controls { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
 .controls select { padding: 6px 8px; border: 1px solid #d4d4d8; border-radius: 6px; background: #fff; }
 .btn { padding: 6px 12px; border: 1px solid #d4d4d8; background: #fff; border-radius: 6px; cursor: pointer; }
 .btn:hover { background: #fafafa; }
