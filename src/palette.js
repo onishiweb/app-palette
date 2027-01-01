@@ -142,5 +142,5 @@ export function toCssVars(light, dark) {
 }
 
 export function toStyle(tokens) {
-  return Object.fromEntries(Object.entries(tokens).map(([k, v]) => [`--c-${k}`, v]));
+  return Object.fromEntries(Object.entries(tokens).map(([k, v]) => [`--color-${k}`, v]));
 }
