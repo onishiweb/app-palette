@@ -1,11 +1,48 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { generateBase, deriveTokens, BASE_KEYS } from './palette.js';
 import PaletteView from './PaletteView.jsx';
 import PreviewView from './PreviewView.jsx';
 import { loadState, saveState } from './storage.js';
+import { shareUrl, readSharedPalette, clearSharedPalette } from './share.js';
+
+// A palette in the URL (from a shared link) wins over the one saved in this browser.
+function initialState() {
+  const shared = readSharedPalette();
+  return shared ? { base: shared, harmony: 'custom', locked: {} } : loadState();
+}
+
+function ShareButton({ base }) {
+  const [status, setStatus] = useState('idle');
+  const timer = useRef();
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const share = async () => {
+    let next = 'copied';
+    try {
+      await navigator.clipboard.writeText(shareUrl(base));
+    } catch {
+      next = 'failed';
+    }
+    setStatus(next);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus('idle'), 2000);
+  };
+
+  return (
+    <>
+      <button className="btn" onClick={share} title="Copy a link to this palette">
+        {status === 'copied' ? 'Link copied' : status === 'failed' ? 'Copy failed' : 'Share'}
+      </button>
+      <span className="sr-only" role="status">
+        {status === 'copied' ? 'Link to this palette copied' : status === 'failed' ? 'Could not copy the link' : ''}
+      </span>
+    </>
+  );
+}
+
 
 export default function App() {
-  const [state, setState] = useState(loadState);
+  const [state, setState] = useState(initialState);
   const [view, setView] = useState('palette');
   const [mode, setMode] = useState('light');
   const [harmonyChoice, setHarmonyChoice] = useState('random');
@@ -13,6 +50,8 @@ export default function App() {
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  useEffect(clearSharedPalette, []);
 
   const regenerate = useCallback(() => {
     setState((s) => {
@@ -66,6 +105,7 @@ export default function App() {
           <button className="btn" onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}>
             {mode === 'light' ? 'Dark' : 'Light'} mode
           </button>
+          <ShareButton base={state.base} />
           <button className="btn primary" onClick={regenerate} title="Space bar">Generate</button>
         </div>
       </header>

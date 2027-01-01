@@ -1,9 +1,8 @@
 import { BASE_KEYS, HARMONY_NAMES, generateBase } from './palette.js';
+import { isHex } from './color.js';
 
 // Bump the version if the saved shape changes in a way old data can't be read as.
 export const STORAGE_KEY = 'palette-app:v1';
-
-const HEX = /^#[0-9a-f]{6}$/i;
 
 function fresh() {
   const { base, harmony } = generateBase({}, {});
@@ -23,7 +22,7 @@ export function loadState() {
     return fresh();
   }
   const base = saved?.base;
-  if (!base || typeof base !== 'object' || !BASE_KEYS.every((k) => HEX.test(base[k]))) return fresh();
+  if (!base || typeof base !== 'object' || !BASE_KEYS.every((k) => isHex(base[k]))) return fresh();
 
   return {
     // <input type="color"> only accepts lowercase #rrggbb.
