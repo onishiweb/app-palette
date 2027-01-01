@@ -36,7 +36,7 @@ export default function PreviewView({ tokens }) {
         <aside className="demo-nav">
           <div className="demo-logo">Tasks</div>
           {['Inbox', 'Today', 'Upcoming', 'Archive'].map((n, i) => (
-            <a key={n} href="#" onClick={(e) => e.preventDefault()} className={i === 0 ? 'active' : ''}>{n}</a>
+            <a key={n} href="#" onClick={(e) => e.preventDefault()} className={i === 0 ? 'active' : ''} aria-current={i === 0 ? 'page' : undefined}>{n}</a>
           ))}
           <div className="demo-nav-foot">
             <span className="avatar">AD</span>
@@ -47,7 +47,7 @@ export default function PreviewView({ tokens }) {
         <section className="demo-main">
           <header className="demo-head">
             <div>
-              <h1>Inbox</h1>
+              <h2>Inbox</h2>
               <p className="muted">{left} remaining · <a href="#" onClick={(e) => e.preventDefault()}>View all projects</a></p>
             </div>
             <span className="pill accent">Pro</span>
@@ -68,7 +68,7 @@ export default function PreviewView({ tokens }) {
 
           <div className="filters">
             {['all', 'active', 'done'].map((f) => (
-              <button key={f} className={`d-btn ${filter === f ? 'secondary' : 'ghost'}`} onClick={() => setFilter(f)}>
+              <button key={f} className={`d-btn ${filter === f ? 'secondary' : 'ghost'}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                 {f[0].toUpperCase() + f.slice(1)}
               </button>
             ))}

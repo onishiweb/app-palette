@@ -60,7 +60,7 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
         <section className="tokens" aria-label="Derived tokens">
           {GROUPS.map(([title, names]) => (
             <div key={title} className="token-group">
-              <h3>{title}</h3>
+              <h2>{title}</h2>
               <div className="token-grid">
                 {names.map((n) => (
                   <button key={n} className="token" onClick={() => copy(tokens[n], n)}>
@@ -75,14 +75,14 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
         </section>
 
         <aside className="side">
-          <h3>Contrast checks</h3>
+          <h2>Contrast checks</h2>
           <p className="checks-note">
             Worst case across each background listed. Regular text needs 4.5:1 (AAA 7:1); large text, 24px or
             bold 18.66px and up, needs 3:1 (AAA 4.5:1); non-text UI needs 3:1.
           </p>
           {CONTRAST_GROUPS.map(([title, pairs]) => (
             <div key={title} className="check-group">
-              <h4>{title}</h4>
+              <h3>{title}</h3>
               <ul className="checks">
                 {pairs.map(({ fg, bgs, kind }) => (
                   <ContrastRow key={fg} tokens={tokens} fg={fg} bgs={bgs} kind={kind} />
@@ -91,7 +91,7 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
             </div>
           ))}
 
-          <h3>Export</h3>
+          <h2>Export</h2>
           <div className="export">
             <button className="btn" onClick={() => copy(toCssVars(light, dark), 'css')}>
               {copied === 'css' ? 'Copied' : 'Copy CSS variables'}
@@ -119,10 +119,9 @@ function ContrastRow({ tokens, fg, bgs, kind }) {
   const ratios = bgs.map((bg) => [bg, contrast(tokens[fg], tokens[bg])]);
   const [worstBg, ratio] = ratios.reduce((a, b) => (b[1] < a[1] ? b : a));
   const levels = wcagLevels(ratio);
-  const detail = ratios.map(([bg, r]) => `${bg}: ${r.toFixed(2)}:1`).join('\n');
 
   return (
-    <li title={detail}>
+    <li>
       {kind === 'ui' ? (
         <span className="pair" style={{ background: tokens[worstBg] }}>
           <span className="pair-ring" style={{ borderColor: tokens[fg] }} />
@@ -131,8 +130,7 @@ function ContrastRow({ tokens, fg, bgs, kind }) {
         <span className="pair" style={{ background: tokens[worstBg], color: tokens[fg] }}>Aa</span>
       )}
       <span className="pair-name">
-        <strong>{fg}</strong> on {bgs.join(', ')}
-        <span className="pair-ratio">{ratio.toFixed(2)}:1</span>
+        <strong>{fg}</strong> on {ratios.map(([bg, r]) => `${bg} ${r.toFixed(2)}:1`).join(', ')}
       </span>
       <span className="levels">
         {kind === 'ui' ? (
