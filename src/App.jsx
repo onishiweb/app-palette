@@ -87,9 +87,9 @@ export default function App() {
     <div className="shell">
       <header className="topbar">
         <strong className="brand">Practical Palette</strong>
-        <nav className="tabs" role="tablist">
+        <nav className="tabs" aria-label="Views">
           {['palette', 'preview'].map((v) => (
-            <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'tab active' : 'tab'} onClick={() => setView(v)}>
+            <button key={v} aria-current={view === v ? 'page' : undefined} className={view === v ? 'tab active' : 'tab'} onClick={() => setView(v)}>
               {v === 'palette' ? 'Palette' : 'UI preview'}
             </button>
           ))}
