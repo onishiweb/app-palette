@@ -2,6 +2,9 @@
 
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
+/** True for a full #rrggbb hex colour. */
+export const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+
 export function hexToRgb(hex) {
   const h = hex.replace('#', '');
   const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
