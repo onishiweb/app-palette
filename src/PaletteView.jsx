@@ -42,10 +42,10 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
                   aria-pressed={!!locked[k]}
                   onClick={() => onToggleLock(k)}
                 >
-                  {locked[k] ? 'Locked' : 'Lock'}
+                  Lock<span className="sr-only"> {k}</span>
                 </button>
                 <button style={{ color: fg, borderColor: fg }} onClick={() => copy(base[k], k)}>
-                  {copied === k ? 'Copied' : 'Copy'}
+                  {copied === k ? 'Copied' : 'Copy'}<span className="sr-only"> {k}</span>
                 </button>
               </div>
             </div>

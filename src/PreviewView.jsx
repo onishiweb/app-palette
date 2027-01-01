@@ -82,7 +82,9 @@ export default function PreviewView({ tokens }) {
                   <span>{t.text}</span>
                 </label>
                 <span className="pill">{t.tag}</span>
-                <button className="d-btn danger-ghost" onClick={() => remove(t.id)}>Delete</button>
+                <button className="d-btn danger-ghost" onClick={() => remove(t.id)}>
+                  Delete<span className="sr-only"> {t.text}</span>
+                </button>
               </li>
             ))}
             {!shown.length && <li className="empty muted">Nothing here.</li>}
