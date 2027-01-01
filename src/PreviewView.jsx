@@ -62,7 +62,7 @@ export default function PreviewView({ tokens }) {
           )}
 
           <form className="add" onSubmit={add}>
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Add a task…" />
+            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Add a task…" aria-label="New task" />
             <button className="d-btn primary" type="submit">Add task</button>
           </form>
 
