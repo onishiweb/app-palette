@@ -47,11 +47,14 @@ export default function App() {
   const [mode, setMode] = useState('light');
   const [harmonyChoice, setHarmonyChoice] = useState('random');
 
+  // Untouched state isn't saved, so opening a shared link can't overwrite the saved palette,
+  // and the link stays in the address bar until the first change.
+  const initial = useRef(state);
   useEffect(() => {
+    if (state === initial.current) return;
+    clearSharedPalette();
     saveState(state);
   }, [state]);
-
-  useEffect(clearSharedPalette, []);
 
   const regenerate = useCallback(() => {
     setState((s) => {
@@ -63,7 +66,8 @@ export default function App() {
   // Space bar regenerates, unless typing.
   useEffect(() => {
     const onKey = (e) => {
-      if (e.code !== 'Space') return;
+      // shortcut: only at the top of the page so Space still scrolls; add an Undo if users still lose palettes.
+      if (e.code !== 'Space' || window.scrollY > 0) return;
       const tag = e.target.tagName;
       if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(tag)) return;
       e.preventDefault();
@@ -78,7 +82,7 @@ export default function App() {
 
   // Editing a colour by hand locks it, so the next regenerate doesn't throw it away.
   const setColour = (key, hex) =>
-    setState((s) => ({ ...s, base: { ...s.base, [key]: hex }, locked: { ...s.locked, [key]: true } }));
+    setState((s) => ({ ...s, harmony: 'custom', base: { ...s.base, [key]: hex }, locked: { ...s.locked, [key]: true } }));
 
   const light = useMemo(() => deriveTokens(state.base, 'light'), [state.base]);
   const dark = useMemo(() => deriveTokens(state.base, 'dark'), [state.base]);
@@ -86,7 +90,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <strong className="brand">Practical Palette</strong>
+        <h1 className="brand">Practical Palette</h1>
         <nav className="tabs" aria-label="Views">
           {['palette', 'preview'].map((v) => (
             <button key={v} aria-current={view === v ? 'page' : undefined} className={view === v ? 'tab active' : 'tab'} onClick={() => setView(v)}>
