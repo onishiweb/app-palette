@@ -36,7 +36,12 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
                 <span>{base[k].toUpperCase()}</span>
               </label>
               <div className="swatch-actions">
-                <button style={{ color: fg, borderColor: fg }} aria-pressed={!!locked[k]} onClick={() => onToggleLock(k)}>
+                {/* Pressed swaps text and fill, so it keeps the same contrast as the swatch text. */}
+                <button
+                  style={locked[k] ? { background: fg, color: base[k], borderColor: fg } : { color: fg, borderColor: fg }}
+                  aria-pressed={!!locked[k]}
+                  onClick={() => onToggleLock(k)}
+                >
                   {locked[k] ? 'Locked' : 'Lock'}
                 </button>
                 <button style={{ color: fg, borderColor: fg }} onClick={() => copy(base[k], k)}>
