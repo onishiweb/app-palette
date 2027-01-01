@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCopy } from './useCopy.jsx';
 import { contrast, wcagLevels, bestOn } from './color.js';
 import { CONTRAST_GROUPS, toCssVars } from './palette.js';
 
@@ -12,19 +12,12 @@ const GROUPS = [
   ['Info', ['info', 'on-info', 'info-subtle', 'info-text']],
 ];
 
-function useCopy() {
-  const [copied, setCopied] = useState(null);
-  const copy = async (text, id) => {
-    try { await navigator.clipboard.writeText(text); setCopied(id); setTimeout(() => setCopied(null), 1200); } catch {}
-  };
-  return [copied, copy];
-}
-
 export default function PaletteView({ base, locked, harmony, keys, tokens, light, dark, mode, onToggleLock, onChange }) {
-  const [copied, copy] = useCopy();
+  const [copied, copy, copyStatus] = useCopy();
 
   return (
     <main className="palette">
+      {copyStatus}
       <section className="base-row" aria-label="Base colours">
         {keys.map((k) => {
           const fg = bestOn(base[k]);
@@ -93,10 +86,10 @@ export default function PaletteView({ base, locked, harmony, keys, tokens, light
 
           <h3>Export</h3>
           <div className="export">
-            <button className="btn" onClick={() => copy(toCssVars(light, dark), 'css')}>
+            <button className="btn" onClick={() => copy(toCssVars(light, dark), 'css', 'CSS variables')}>
               {copied === 'css' ? 'Copied' : 'Copy CSS variables'}
             </button>
-            <button className="btn" onClick={() => copy(JSON.stringify({ light, dark }, null, 2), 'json')}>
+            <button className="btn" onClick={() => copy(JSON.stringify({ light, dark }, null, 2), 'json', 'JSON tokens')}>
               {copied === 'json' ? 'Copied' : 'Copy JSON tokens'}
             </button>
           </div>
